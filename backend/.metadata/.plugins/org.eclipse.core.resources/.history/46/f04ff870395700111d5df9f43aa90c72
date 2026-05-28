@@ -1,0 +1,16 @@
+package mth.repository;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import mth.models.UserFinancialProfile;
+
+@Repository
+public interface UserFinancialRepository
+extends JpaRepository<UserFinancialProfile, Long> {
+
+    Optional<UserFinancialProfile>
+    findByUserId(Long userId);
+}

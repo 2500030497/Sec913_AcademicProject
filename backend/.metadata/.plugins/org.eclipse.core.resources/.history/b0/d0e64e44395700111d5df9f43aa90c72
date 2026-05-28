@@ -1,0 +1,51 @@
+package mth.services;
+
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import mth.models.UserFinancialProfile;
+import mth.repository.UserFinancialRepository;
+
+@Service
+public class UserFinancialService {
+
+    @Autowired
+    private UserFinancialRepository repo;
+
+    public UserFinancialProfile saveProfile(
+            UserFinancialProfile profile
+    ) {
+
+        Optional<UserFinancialProfile> existing =
+                repo.findByUserId(profile.getUserId());
+
+        if(existing.isPresent()) {
+
+            UserFinancialProfile db = existing.get();
+
+            db.setMonthlyIncome(profile.getMonthlyIncome());
+            db.setSavingsGoal(profile.getSavingsGoal());
+            db.setHousingBudget(profile.getHousingBudget());
+            db.setFoodBudget(profile.getFoodBudget());
+            db.setTravelBudget(profile.getTravelBudget());
+            db.setUtilitiesBudget(profile.getUtilitiesBudget());
+            db.setEntertainmentBudget(profile.getEntertainmentBudget());
+
+            db.setSavingsInvestment(
+                    profile.getSavingsInvestment()
+            );
+
+            return repo.save(db);
+        }
+
+        return repo.save(profile);
+    }
+
+    public UserFinancialProfile getProfile(Long userId) {
+
+        return repo.findByUserId(userId)
+                .orElse(null);
+    }
+}
